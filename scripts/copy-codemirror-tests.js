@@ -10,16 +10,7 @@ const REPO = 'https://github.com/lezer-parser/html'
 const COMMIT = '2ffc7dd12a206364a9fc549dc65a9f190cb61e29'
 
 const getTestName = (line) => {
-  return (
-    'codemirror-' +
-    line
-      .toLowerCase()
-      .slice(1)
-      .trim()
-      .replaceAll(' ', '-')
-      .replaceAll('/', '-')
-      .replace(/\{.*$/, '')
-  )
+  return 'codemirror-' + line.toLowerCase().slice(1).trim().replaceAll(' ', '-').replaceAll('/', '-').replace(/\{.*$/, '')
 }
 
 const getTestContent = (lines) => {
@@ -78,20 +69,13 @@ const main = async () => {
   process.chdir(`${root}/.tmp/code-mirror-html`)
   await execaCommand(`git checkout ${COMMIT}`)
   process.chdir(root)
-  await cp(
-    `${root}/.tmp/code-mirror-html/test`,
-    `${root}/.tmp/code-mirror-cases`,
-    { recursive: true },
-  )
+  await cp(`${root}/.tmp/code-mirror-html/test`, `${root}/.tmp/code-mirror-cases`, { recursive: true })
   await rm(`${root}/.tmp/code-mirror-cases/test-html.js`)
   await rm(`${root}/.tmp/code-mirror-cases/test-incremental.js`)
   await rm(`${root}/.tmp/code-mirror-cases/vue.txt`)
   const allTests = await getAllTests(`${root}/.tmp/code-mirror-cases`)
   for (const test of allTests) {
-    await writeFile(
-      `${root}/test/cases/${test.testName}.html`,
-      test.testContent,
-    )
+    await writeFile(`${root}/test/cases/${test.testName}.html`, test.testContent)
   }
 }
 

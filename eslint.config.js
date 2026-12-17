@@ -14,9 +14,7 @@ export default defineConfig([
   },
   {
     // Preserve real DOM input events covered by the migrated application scenarios.
-    files: [
-      'packages/e2e-integration/src/viewlet.editor-html-empty-style-rendered.ts',
-    ],
+    files: ['packages/e2e-integration/src/viewlet.editor-html-empty-style-rendered.ts'],
     rules: { '@typescript-eslint/no-deprecated': 'off' },
   },
   {

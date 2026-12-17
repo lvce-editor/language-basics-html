@@ -16,16 +16,12 @@ test('reports inline style content as embedded CSS', () => {
 })
 
 test('reports text/plain script content as embedded plaintext', () => {
-  const line =
-    '<script type="text/plain">0123 const "quoted" <tag></script><p>html</p>'
+  const line = '<script type="text/plain">0123 const "quoted" <tag></script><p>html</p>'
 
   const result = tokenizeLine(line, structuredClone(initialLineState))
 
   assert.equal(result.embeddedLanguage, 'plaintext')
-  assert.equal(
-    result.embeddedLanguageStart,
-    '<script type="text/plain">'.length,
-  )
+  assert.equal(result.embeddedLanguageStart, '<script type="text/plain">'.length)
   assert.equal(result.embeddedLanguageEnd, line.indexOf('</script>'))
 
   const nextResult = tokenizeLine('<p>html</p>', result)

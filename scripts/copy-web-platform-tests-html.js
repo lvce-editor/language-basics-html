@@ -10,16 +10,7 @@ const REPOSITORY = 'https://github.com/web-platform-tests/wpt'
 const COMMIT = '061018e46c85c11dc32d339a4f7380b76c7b7298'
 
 const getTestName = (line) => {
-  return (
-    'web-platform-tests-' +
-    line
-      .toLowerCase()
-      .trim()
-      .replaceAll(' ', '-')
-      .replaceAll('/', '-')
-      .replaceAll('_', '-')
-      .replaceAll('.xml', '.html')
-  )
+  return 'web-platform-tests-' + line.toLowerCase().trim().replaceAll(' ', '-').replaceAll('/', '-').replaceAll('_', '-').replaceAll('.xml', '.html')
 }
 
 const getAllTests = async (folder) => {
