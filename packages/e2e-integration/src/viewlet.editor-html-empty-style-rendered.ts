@@ -1,14 +1,6 @@
 export const name = 'viewlet.editor-html-empty-style-rendered'
 
-export const test = async ({
-  Editor,
-  expect,
-  FileSystem,
-  KeyBoard,
-  Locator,
-  Main,
-  Workspace,
-}): Promise<void> => {
+export const test = async ({ Editor, expect, FileSystem, KeyBoard, Locator, Main, Workspace }): Promise<void> => {
   const tmpDir = await FileSystem.getTmpDir()
   const filePath = `${tmpDir}/style.html`
   const html = '<html>\n  <head>\n    <style></style>\n  </head>\n</html>'
@@ -20,9 +12,7 @@ export const test = async ({
   await expect(styleRow).toContainText('<style>')
   await expect(styleRow).toContainText('</style>')
   if ((await Editor.getText()) !== html) {
-    throw new Error(
-      'The HTML document changed while rendering its empty style element',
-    )
+    throw new Error('The HTML document changed while rendering its empty style element')
   }
 
   await Editor.setCursor(2, 11)
@@ -32,13 +22,8 @@ export const test = async ({
   const closingTagRow = Locator('.EditorRow').nth(4)
   await expect(openingTagRow).toContainText('<style>')
   const htmlAfterEnter = await Editor.getText()
-  if (
-    !htmlAfterEnter.includes('<style>') ||
-    !htmlAfterEnter.includes('</style>')
-  ) {
-    throw new Error(
-      `Enter changed the HTML unexpectedly: ${JSON.stringify(htmlAfterEnter)}`,
-    )
+  if (!htmlAfterEnter.includes('<style>') || !htmlAfterEnter.includes('</style>')) {
+    throw new Error(`Enter changed the HTML unexpectedly: ${JSON.stringify(htmlAfterEnter)}`)
   }
   await expect(closingTagRow).toContainText('</style>')
 }
